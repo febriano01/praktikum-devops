@@ -6,8 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+# token pipeline hanya boleh membaca isi repo
 permissions:
   contents: read
+
+# semua perintah run dijalankan dari folder app-sentra
+defaults:
+  run:
+    working-directory: minggu-01/app-sentra
 
 jobs:
   lint-test:
@@ -15,14 +21,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout kode
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Siapkan Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
-      - name: Install Shellcheck
+      - name: Pasang shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
 
       - name: Lint dan unit test
@@ -34,7 +40,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout kode
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build image dan smoke test
         run: ./ci.sh build smoke
