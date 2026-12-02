@@ -13,7 +13,7 @@ def index():
 
 @app.route("/health")
 def health():
-    return jsonify({"status": 'rusak'}), 200
+    return jsonify({"status": "healthy"}), 200
 
 if __name__ == "__main__":
     app.run(
