@@ -36,7 +36,7 @@ build_image() {
 
 smoke_test() {
     docker run -d --name "$NAMA_UJI" -p "$PORT_UJI:5000" "$IMAGE:$TAG" >/dev/null || return 1
-    for i in $(seq 1 15); do
+    for _ in $(seq 1 15); do
         if curl -fsS "http://127.0.0.1:$PORT_UJI/health" >/dev/null 2>&1; then
             echo "health check OK"; return 0;
         fi

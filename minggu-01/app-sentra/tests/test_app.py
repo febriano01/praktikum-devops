@@ -10,11 +10,11 @@ def client():
 def test_health_mengembalikan_200():
     r = client().get("/health")
     assert r.status_code == 200
-    assert r.get_json()["status"] == "ok"
+    assert r.get_json()["status"] == "healthy"
 
 def test_index_punya_field_wajib():
     data = client().get("/").get_json()
-    for field in ("service", "status", "build"):
+    for field in ("service", "status", "build_id"):
         assert field in data
 
 def test_endpoint_tidak_dikenal_404():
