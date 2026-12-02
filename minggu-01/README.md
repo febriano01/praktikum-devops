@@ -1,1 +1,1 @@
-# praktikum-devops-m01
+# Praktikum DevOps - Minggu 01
